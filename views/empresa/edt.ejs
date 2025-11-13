@@ -1,0 +1,16 @@
+<%-include('../cabecalho.ejs')%>
+    <h1>Editar Empresa</h1>
+    <!-- O formulário envia os dados para a rota de edição POST, incluindo o ID da empresa -->
+    <form action="/empresa/edt/<%= Empresa._id %>" method="post">
+        <label for="nome">Nome:</label>
+        <!-- O valor de cada campo é preenchido com os dados da empresa que o controller enviou -->
+        <input type="text" name="nome" id="nome" value="<%= Empresa.nome %>" required>
+        <label for="nivel">Nível:</label>
+        <input type="text" name="nivel" id="nivel" value="<%= Empresa.nivel %>" required>
+        <label for="area">Área:</label>
+        <input type="text" name="area" id="area" value="<%= Empresa.area %>" required>
+        <label for="ano">Ano de Fundação:</label>
+        <input type="number" name="ano" id="ano" value="<%= Empresa.anofundacao %>" required>
+        <button type="submit">Salvar Alterações</button>
+    </form>
+<%-include('../rodape.ejs')%>

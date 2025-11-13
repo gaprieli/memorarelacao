@@ -1,0 +1,21 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Adicionar Lembranca</h1>
+<div>
+<a href="/lembranca/lst">Listar</a>
+</div>
+<div>
+    <form  method="post">
+        <label>Título:</label>
+        <input type="text" name="titulo"><br>
+        <label>Data:</label>
+        <input type="date" name="data"><br> 
+        <label>Relato:</label>
+        <textarea name="relato"></textarea><br> 
+        <label>Estrelas:</label>
+        <input type="number" name="estrelas" min="1" max="5"><br>
+        <button type="submit">Cadastrar</button>
+        
+    </form>
+</div>
+
+<%-include('../rodape.ejs')%>

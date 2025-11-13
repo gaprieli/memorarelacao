@@ -1,0 +1,27 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Editar Lembranca</h1>
+<div>
+<a href="/lembranca/lst">Listar</a>
+</div>
+<div>
+    <form  method="post">
+       
+        <input type="hidden" name="id" 
+        value="<%=Lembranca.id%>"><br>
+        <label>Título:</label>
+        <input type="text" name="titulo" 
+        value="<%=Lembranca.titulo%>"><br>
+        <label>Data:</label>
+        <input type="date" name="data" 
+        value="<%=Lembranca.data%>"><br>
+        <label>Relato:</label>
+        <textarea name="relato"><%=Lembranca.relato%></textarea><br>
+        <label>Estrelas:</label>
+        <input type="number" name="estrelas" min="1" max="5" 
+        value="<%=Lembranca.estrelas%>"><br>
+        <button type="submit">Salvar</button>
+        
+    </form>
+</div>
+
+<%-include('../rodape.ejs')%>

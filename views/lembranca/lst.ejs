@@ -1,0 +1,34 @@
+<%- include('../cabecalho.ejs') %>
+    <h1>Lembranças</h1>
+    <a href="/lembranca/add">Adicionar Lembrança</a>
+    <table>
+        <tr>
+            <td>Título</td>
+            <td>Data</td>
+            <td>Relato</td>
+            <td>Estrelas</td>
+            <td>Ações</td>
+        </tr>
+
+        <% for (const {id, titulo, data, relato, estrelas} of lembrancas) { %>
+            <tr>
+                <td>
+                    <%= titulo %>
+                </td>
+                <td>
+                    <%= data ? new Date(data).toLocaleDateString() : '' %>
+                </td>
+                <td>
+                    <%= relato %>
+                </td>
+                <td>
+                    <%= estrelas %>
+                </td>
+                <td>
+                    <a href="/lembranca/edt/<%= id %>">Editar</a>
+                    <a href="/lembranca/del/<%= id %>">Excluir</a>
+                </td>
+            </tr>
+            <% } %>
+    </table>
+    <%- include('../rodape.ejs') %>
