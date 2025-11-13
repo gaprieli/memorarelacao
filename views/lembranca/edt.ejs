@@ -1,27 +1,55 @@
 <%-include('../cabecalho.ejs')%>
-<h1>Editar Lembranca</h1>
+<h1>Editar Lembrança</h1>
 <div>
-<a href="/lembranca/lst">Listar</a>
+    <a href="/lembranca/lst">Voltar para a Lista</a>
 </div>
 <div>
-    <form  method="post">
-       
-        <input type="hidden" name="id" 
-        value="<%=Lembranca.id%>"><br>
+    <form method="post">
+        <input type="hidden" name="id" value="<%= lembranca.id %>">
+
         <label>Título:</label>
-        <input type="text" name="titulo" 
-        value="<%=Lembranca.titulo%>"><br>
+        <input type="text" name="titulo" value="<%= lembranca.titulo %>"><br>
+
+        <label for="usuario">Usuário:</label>
+        <select name="usuario" id="usuario" required>
+            <option value="">Selecione um usuário</option>
+            <% usuarios.forEach(function(usuario) { %>
+                <option value="<%= usuario._id %>" 
+                    <%= String(lembranca.usuario) === String(usuario._id) ? 'selected' : '' %>>
+                    <%= usuario.nome %>
+                </option>
+            <% }); %>
+        </select><br>
+
+        <label for="lugar">Lugar:</label>
+        <select name="lugar" id="lugar" required>
+            <option value="">Selecione um lugar</option>
+            <% lugares.forEach(function(lugar) { %>
+                <option value="<%= lugar._id %>"
+                    <%= String(lembranca.lugar) === String(lugar._id) ? 'selected' : '' %>>
+                    <%= lugar.nome %>
+                </option>
+            <% }); %>
+        </select><br>
+
+        <label for="empresa">Empresa:</label>
+        <select name="empresa" id="empresa" required>
+            <option value="">Selecione uma empresa</option>
+            <% empresas.forEach(function(empresa) { %>
+                <option value="<%= empresa._id %>"
+                    <%= String(lembranca.empresa) === String(empresa._id) ? 'selected' : '' %>>
+                    <%= empresa.nome %>
+                </option>
+            <% }); %>
+        </select><br>
+
         <label>Data:</label>
-        <input type="date" name="data" 
-        value="<%=Lembranca.data%>"><br>
+        <input type="date" name="data" value="<%= lembranca.data ? new Date(lembranca.data).toISOString().split('T')[0] : '' %>"><br>
         <label>Relato:</label>
-        <textarea name="relato"><%=Lembranca.relato%></textarea><br>
+        <textarea name="relato"><%= lembranca.relato %></textarea><br>
         <label>Estrelas:</label>
-        <input type="number" name="estrelas" min="1" max="5" 
-        value="<%=Lembranca.estrelas%>"><br>
-        <button type="submit">Salvar</button>
-        
+        <input type="number" name="estrelas" min="1" max="5" value="<%= lembranca.estrelas %>"><br>
+        <button type="submit">Salvar Alterações</button>
     </form>
 </div>
-
 <%-include('../rodape.ejs')%>
