@@ -1,53 +1,60 @@
-import Lugar from '../models/lugar.js'
-import Empresa from '../models/empresa.js'
+import Lugar from '../models/lugar.js';
+import Empresa from '../models/empresa.js'; // Assuming you have an 'empresa' model
 
-export default class LugarController{
+export default class LugarController {
 
-    constructor(caminhoBase='lugar/'){
-        this.caminhoBase = caminhoBase
+    constructor(caminhoBase = 'lugar/') {
+        this.caminhoBase = caminhoBase;
 
-        this.openAdd = async(req, res)=>{
+        this.openAdd = async (req, res) => {
             const empresas = await Empresa.find({});
-            res.render(caminhoBase + "add", {empresas: empresas})
-        }
-        this.add = async(req, res)=>{
-            await Lugar.create({
-                nome: req.body.nome,
-                descricao: req.body.descricao,
-                localizacao: req.body.localizacao,
-                empresa: req.body.empresa
-            });
-            res.redirect('/'+caminhoBase + 'add');
-        }
-        this.list = async(req, res)=>{
-            const resultado = await Lugar.find({}).populate('empresa');
-            res.render(caminhoBase + 'lst', {Lugares:resultado})
-        }
-        this.find = async(req, res)=>{
-            const filtro = req.body.filtro;
-            const resultado = await 
-            Lugar.find({ nome: { $regex: filtro,
-                $options: "i" }})
-            res.render(caminhoBase + 'lst', {Lugares:resultado})
-        }
+            res.render(this.caminhoBase + "add", { empresas: empresas });
+        };
 
-         this.openEdt = async(req, res)=>{
-            //passar quem eu quero editar
-            const id = req.params.id
-            const lugar = await Lugar.findById(id) 
-            res.render(caminhoBase + "edt", 
-                {Lugar:lugar})
-        }
-        this.edt = async(req, res)=>{
-            await Lugar.findByIdAndUpdate(req.params.id, req.body)
-            res.redirect('/'+caminhoBase + 'lst');
-            
+        this.add = async (req, res) => {
+            await Lugar.create(req.body);
+            res.redirect('/' + this.caminhoBase + 'lst');
+        };
+
+        this.list = async (req, res) => {
+            const resultado = await Lugar.find({}).populate('empresa');
+            res.render(this.caminhoBase + 'lst', { Lugares: resultado });
+        };
+
+        this.find = async (req, res) => {
+            const { criterio, valor } = req.body;
+            const query = { [criterio]: { $regex: new RegExp(valor, 'i') } };
+            const resultado = await Lugar.find(query).populate('empresa');
+            res.render(this.caminhoBase + 'lst', { Lugares: resultado });
+        };
+
+        this.openEdt = async (req, res) => {
+            try {
+                const id = req.params.id;
+                const lugar = await Lugar.findById(id);
+                const empresas = await Empresa.find({}); // Fetch all companies
+
+                console.log("Controller atualizado foi carregado! Enviando " + empresas.length + " empresas para a view.");
+                if (lugar) {
+                    // Pass BOTH the place and the list of companies to the view
+                    res.render(this.caminhoBase + "edt", { Lugar: lugar, empresas: empresas });
+                } else {
+                    res.redirect('/' + this.caminhoBase + 'lst');
+                }
+            } catch (error) {
+                console.error("Error in LugarController.openEdt:", error);
+                res.status(500).send("An error occurred while trying to open the edit page.");
             }
-            this.del = async(req, res)=>{
-            await Lugar.findByIdAndDelete(req.params.id)
-            res.redirect('/'+caminhoBase + 'lst');
-            
-            }
-           
-        }
+        };
+
+        this.edt = async (req, res) => {
+            await Lugar.findByIdAndUpdate(req.body.id, req.body);
+            res.redirect('/' + this.caminhoBase + 'lst');
+        };
+
+        this.del = async (req, res) => {
+            await Lugar.findByIdAndDelete(req.params.id);
+            res.redirect('/' + this.caminhoBase + 'lst');
+        };
     }
+}

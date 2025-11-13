@@ -40,11 +40,13 @@ export default class UsuarioController{
          this.openEdt = async(req, res)=>{
             //passar quem eu quero editar
             const id = req.params.id
-            console.log(id)
             const usuario = await Usuario.findById(id) 
-            console.log(usuario)
-            res.render(caminhoBase + "edt", 
-                {Usuario:usuario})
+            if (usuario) {
+                res.render(caminhoBase + "edt", { Usuario: usuario });
+            } else {
+                // If user is not found, redirect to the list page
+                res.redirect('/' + this.caminhoBase + 'lst');
+            }
         }
 
 

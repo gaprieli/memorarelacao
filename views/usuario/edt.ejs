@@ -4,7 +4,7 @@
 <a href="/usuario/lst">Listar</a>
 </div>
 <div>
-    <form  method="post">
+    <form  method="post" enctype="multipart/form-data">
        
         <input type="hidden" name="id" 
         value="<%=Usuario.id%>"><br>
@@ -23,7 +23,7 @@
         <textarea name="bio"><%=Usuario.bio%></textarea><br>
         <label>Data de Nascimento:</label>
         <input type="date" name="dataNascimento"
-        value="<%=Usuario.dataNascimento.toISOString().split('T')[0]%>"
+        value="<%= Usuario.dataNascimento ? Usuario.dataNascimento.toISOString().split('T')[0] : '' %>"
         ><br>
         <label>Foto de Perfil:</label>
             <input type="file" id="fotoPerfil" name="fotoPerfil" >
